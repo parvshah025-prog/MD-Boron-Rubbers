@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "YPG8_63ekSEn4bkBdo7qu"
+uri = "file://artifacts/bri-website/public/hero-rubber.png"
+type = "image"
+title = "Industrial rubber sheets stacked"
