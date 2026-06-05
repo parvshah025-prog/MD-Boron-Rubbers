@@ -63,79 +63,176 @@ export function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[560px] bg-gradient-to-br from-bri-dark to-bri-primary overflow-hidden flex items-center pt-8 pb-16 lg:py-0">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 w-full z-10 grid grid-cols-1 lg:grid-cols-[55%_45%] gap-12 items-center">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col gap-6 text-white"
-          >
-            <h1 className="text-[40px] md:text-[58px] font-bold font-sans leading-[1.1]">
-              The Right Rubber for Your Application. Fast.
-            </h1>
-            <p className="text-lg md:text-xl font-sans text-gray-200 max-w-xl">
-              Your technical partner for precision-engineered rubber solutions across 8 industries
-            </p>
-            
-            <div className="flex flex-wrap items-center gap-4 mt-2">
-              <Button 
-                className="bg-bri-teal hover:bg-[#00998d] text-white rounded-full font-semibold px-8 h-12"
-                onClick={() => document.getElementById("find-my-rubber")?.scrollIntoView({ behavior: "smooth" })}
-                data-testid="hero-find-rubber"
-              >
-                Find My Rubber
-              </Button>
-              <Link href="/contact">
-                <Button variant="outline" className="text-white border-white hover:bg-white/10 rounded-full font-semibold px-8 h-12" data-testid="hero-request-quote">
-                  Request Quote
-                </Button>
-              </Link>
-            </div>
+      {/* Hero Section — dark immersive, Framer-inspired */}
+      <section className="relative w-full overflow-hidden flex flex-col items-center" style={{ background: '#07090f', minHeight: '780px' }}>
+        {/* Blue radial glow — top center */}
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <div style={{
+            position: 'absolute',
+            top: '-10%',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '900px',
+            height: '600px',
+            background: 'radial-gradient(ellipse at 50% 30%, rgba(26,127,193,0.55) 0%, rgba(26,127,193,0.18) 45%, transparent 70%)',
+            filter: 'blur(2px)',
+          }} />
+          {/* Secondary teal accent glow bottom-left */}
+          <div style={{
+            position: 'absolute',
+            bottom: '15%',
+            left: '5%',
+            width: '400px',
+            height: '300px',
+            background: 'radial-gradient(ellipse at 40% 60%, rgba(0,180,166,0.18) 0%, transparent 70%)',
+            filter: 'blur(1px)',
+          }} />
+          {/* Subtle grid overlay */}
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+          }} />
+        </div>
 
-            <div className="flex flex-wrap items-center gap-6 mt-6 text-sm font-medium text-gray-300">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-bri-teal" />
-                <span>ISO Certified</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-bri-teal" />
-                <span>30+ Years Experience</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-bri-teal" />
-                <span>Global Standards</span>
-              </div>
-            </div>
+        {/* Top content — centered */}
+        <div className="relative z-10 flex flex-col items-center text-center px-4 pt-24 pb-12 max-w-4xl mx-auto">
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-semibold tracking-wider uppercase"
+            style={{ borderColor: 'rgba(26,127,193,0.5)', background: 'rgba(26,127,193,0.12)', color: '#2A95D8' }}
+          >
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#00B4A6', display: 'inline-block' }} />
+            NABL Accredited · BARC Collaboration · ISO 9001:2015
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative hidden lg:block"
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-bold leading-[1.05] text-white mb-6"
+            style={{ fontSize: 'clamp(38px, 6vw, 66px)', letterSpacing: '-0.02em' }}
           >
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl relative">
-              <img 
-                src="/hero-rubber.png" 
-                alt="Industrial rubber sheets" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-            </div>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-xl p-4 flex flex-col gap-1 border border-gray-100"
+            The Right Rubber for<br />
+            <span style={{ color: '#1A7FC1' }}>Your Application.</span> Fast.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg font-sans mb-10 max-w-2xl"
+            style={{ color: 'rgba(255,255,255,0.65)' }}
+          >
+            Precision-engineered elastomers for 8 critical industries — automotive, aerospace, pharma, oil & gas, railways, mining, and nuclear shielding. Manufactured in India, supplied globally.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-wrap justify-center gap-4 mb-12"
+          >
+            <Button
+              className="rounded-full font-semibold px-8 h-12 text-white text-base shadow-lg"
+              style={{ background: '#00B4A6' }}
+              onClick={() => document.getElementById("find-my-rubber")?.scrollIntoView({ behavior: "smooth" })}
+              data-testid="hero-find-rubber"
             >
-              <span className="font-bold text-bri-primary text-sm uppercase tracking-wider">30+ Years of Excellence</span>
-              <span className="text-xs text-gray-600 font-medium">ISO 9001 · NABL Accredited</span>
-            </motion.div>
+              Find My Rubber
+            </Button>
+            <Link href="/contact">
+              <Button
+                variant="outline"
+                className="rounded-full font-semibold px-8 h-12 text-base"
+                style={{ borderColor: 'rgba(255,255,255,0.3)', color: 'white', background: 'rgba(255,255,255,0.07)' }}
+                data-testid="hero-request-quote"
+              >
+                Request Quote
+              </Button>
+            </Link>
+          </motion.div>
+
+          {/* Trust row */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="flex flex-wrap justify-center gap-6 text-sm font-medium"
+            style={{ color: 'rgba(255,255,255,0.5)' }}
+          >
+            {['ISO Certified', '30+ Years Experience', 'Global Standards', '40+ Rubber Grades'].map(t => (
+              <div key={t} className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4" style={{ color: '#00B4A6' }} />
+                <span>{t}</span>
+              </div>
+            ))}
           </motion.div>
         </div>
+
+        {/* Product visual — emerges from bottom of hero */}
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 w-full max-w-5xl mx-auto px-4 pb-0"
+        >
+          {/* Dark card frame */}
+          <div className="relative rounded-t-2xl overflow-hidden"
+            style={{
+              border: '1px solid rgba(255,255,255,0.1)',
+              borderBottom: 'none',
+              background: 'rgba(255,255,255,0.03)',
+              boxShadow: '0 -20px 80px rgba(26,127,193,0.2), 0 0 0 1px rgba(26,127,193,0.1)',
+            }}
+          >
+            {/* Browser chrome bar */}
+            <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: 'rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.03)' }}>
+              <div className="flex gap-1.5">
+                <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'rgba(255,255,255,0.15)' }} />
+                <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'rgba(255,255,255,0.15)' }} />
+                <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'rgba(255,255,255,0.15)' }} />
+              </div>
+              <div className="flex-1 mx-4 h-5 rounded-md flex items-center px-3" style={{ background: 'rgba(255,255,255,0.06)', maxWidth: 320 }}>
+                <span className="text-[10px]" style={{ color: 'rgba(255,255,255,0.3)' }}>boronrubbersindia.com</span>
+              </div>
+            </div>
+            {/* Product image */}
+            <div className="relative" style={{ maxHeight: 340, overflow: 'hidden' }}>
+              <img
+                src="/hero-rubber.png"
+                alt="Industrial rubber sheets and rolls"
+                className="w-full object-cover object-top"
+                style={{ display: 'block' }}
+              />
+              {/* Fade out at bottom */}
+              <div style={{
+                position: 'absolute',
+                bottom: 0, left: 0, right: 0,
+                height: '60%',
+                background: 'linear-gradient(to bottom, transparent, #07090f)',
+              }} />
+              {/* Floating spec cards on image */}
+              <div className="absolute bottom-8 left-6 right-6 flex gap-3 flex-wrap">
+                {[
+                  { label: 'Temp Range', value: '−60°C to +230°C' },
+                  { label: 'Grades Available', value: '40+ Rubber Grades' },
+                  { label: 'Certification', value: 'NABL · ISO 9001' },
+                ].map(s => (
+                  <div key={s.label} className="rounded-lg px-4 py-2.5 flex flex-col gap-0.5"
+                    style={{ background: 'rgba(7,9,15,0.85)', border: '1px solid rgba(26,127,193,0.3)', backdropFilter: 'blur(8px)' }}>
+                    <span className="text-[10px] uppercase tracking-widest font-semibold" style={{ color: '#1A7FC1' }}>{s.label}</span>
+                    <span className="text-sm font-semibold text-white">{s.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* Marquee Trust Bar */}
@@ -397,43 +494,37 @@ export function Home() {
         </div>
       </section>
 
-      {/* Why Engineers Trust Us */}
-      <section className="py-20 bg-white">
+      {/* Why Engineers Trust Us — dark section for contrast */}
+      <section className="py-20" style={{ background: '#0f1117' }}>
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h2 className="text-3xl md:text-[40px] font-bold text-bri-navy font-sans mb-12 text-center">Why Engineers Trust Us</h2>
+          <div className="text-center mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-3" style={{ color: '#1A7FC1' }}>Built on 30 Years of Precision</p>
+            <h2 className="text-3xl md:text-[40px] font-bold font-sans" style={{ color: '#ffffff' }}>Why Engineers Trust Us</h2>
+          </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-bri-sky text-bri-teal flex items-center justify-center mb-6">
-                <FlaskConical className="w-8 h-8" />
-              </div>
-              <h3 className="font-bold text-xl text-bri-navy mb-3">Research & Innovation</h3>
-              <p className="text-gray-600 text-sm">In-house laboratory for custom compounding and rapid prototyping of new polymer blends.</p>
-            </div>
-            
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-bri-sky text-bri-teal flex items-center justify-center mb-6">
-                <ShieldCheck className="w-8 h-8" />
-              </div>
-              <h3 className="font-bold text-xl text-bri-navy mb-3">Quality & Integrity</h3>
-              <p className="text-gray-600 text-sm">NABL-accredited testing ensuring 100% compliance with ASTM, DIN, and ISO standards.</p>
-            </div>
-            
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-bri-sky text-bri-teal flex items-center justify-center mb-6">
-                <Users className="w-8 h-8" />
-              </div>
-              <h3 className="font-bold text-xl text-bri-navy mb-3">Customer First</h3>
-              <p className="text-gray-600 text-sm">Dedicated account managers for OEMs ensuring transparent communication and reliable delivery.</p>
-            </div>
-            
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-bri-sky text-bri-teal flex items-center justify-center mb-6">
-                <HeadphonesIcon className="w-8 h-8" />
-              </div>
-              <h3 className="font-bold text-xl text-bri-navy mb-3">Technical Support</h3>
-              <p className="text-gray-600 text-sm">Direct access to our polymer engineers for material selection and design assistance.</p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { Icon: FlaskConical, title: 'Research & Innovation', body: 'In-house NABL laboratory for custom compounding and rapid prototyping of new polymer blends.' },
+              { Icon: ShieldCheck, title: 'Quality & Integrity', body: 'NABL-accredited testing ensuring 100% compliance with ASTM, DIN, and ISO standards on every batch.' },
+              { Icon: Users, title: 'Customer First', body: 'Dedicated account managers for OEMs — transparent communication and reliable delivery timelines.' },
+              { Icon: HeadphonesIcon, title: 'Technical Support', body: 'Direct access to polymer engineers for material selection, datasheet review, and design guidance.' },
+            ].map(({ Icon, title, body }) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="flex flex-col p-6 rounded-2xl"
+                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
+              >
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(26,127,193,0.15)' }}>
+                  <Icon className="w-6 h-6" style={{ color: '#1A7FC1' }} />
+                </div>
+                <h3 className="font-bold text-lg mb-3" style={{ color: '#ffffff' }}>{title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>{body}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
