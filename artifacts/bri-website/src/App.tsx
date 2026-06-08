@@ -11,8 +11,8 @@ import { FloatingSidebar } from "@/components/layout/FloatingSidebar";
 import { Home } from "@/pages/Home";
 import { Contact } from "@/pages/Contact";
 import { IndustryPage } from "@/pages/IndustryPage";
-import { TechnicalResourcesLanding } from "@/pages/TechnicalResourcesLanding";
-import { TechnicalResourceDetail } from "@/pages/TechnicalResourceDetail";
+import { Products } from "@/pages/Products";
+import { TechnicalResources } from "@/pages/TechnicalResources";
 
 const queryClient = new QueryClient();
 
@@ -21,9 +21,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/contact" component={Contact} />
+      <Route path="/products" component={Products} />
       <Route path="/industries/:slug" component={IndustryPage} />
-      <Route path="/technical-resources" component={TechnicalResourcesLanding} />
-      <Route path="/technical-resources/:slug" component={TechnicalResourceDetail} />
+      <Route path="/technical-resources" component={TechnicalResources} />
       <Route component={NotFound} />
     </Switch>
   );
