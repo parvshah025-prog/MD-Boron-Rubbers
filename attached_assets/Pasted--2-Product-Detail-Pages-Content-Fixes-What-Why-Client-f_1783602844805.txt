@@ -1,0 +1,24 @@
+#2 - Product Detail Pages & Content Fixes
+What & Why
+Client feedback on the BRI website: product tiles exist on /products but there's no dedicated product detail page yet, the temperature comparison chart on Technical Resources breaks visual flow because it's laid out differently from the other two comparison sections, product content needs to be reconciled against the client's authoritative PDF, and the "Boron Flex" product must be fully removed from the site.
+
+Done looks like
+Clicking a product tile (across all industries/products) opens a dedicated, CMS-styled product detail page showing: product images, technical spec tables, an attached PDF/datasheet the visitor can download, and a "Get Quote" section — matching the level of detail in the reference PDF.
+The Temperature Range comparison on Technical Resources uses the same vertical, stacked-object flow pattern as the other two comparison sections (Rubber Properties matrix, Chemical Resistance Guide), instead of its current horizontal bar layout that breaks the page's visual rhythm.
+Product names, descriptions, spec chips, compliance chips, overview copy, key benefits, technical spec tables, applications, certifications, and FAQs across all industries match the content in the attached reference PDF (attached_assets/Product_Page_-_BRI_Rubber_Site_1783601976178.pdf, all 8 industries / ~2830 lines) — corrections applied where the site's current copy diverges or is incomplete.
+"Boron Flex" / "Boron-Flex" / "Self-Extinguishing Boron Sheet" is completely removed from the entire site: product listings, industry pages, the Technical Resources rubber-type list, temperature chart, specifications table, and any other reference (including cleaning up any now-dangling links or counts).
+Out of scope
+Redesigning the overall visual style/branding of the site beyond what's needed for the new product detail page and chart layout fix.
+Adding new industries or products not present in the reference PDF.
+Payment/quote-form backend logic beyond what already exists for the "Get Quote" flow.
+Steps
+Build product detail page template — Create a route/page (e.g. /products/:slug) styled consistently with the rest of the site (CMS-like, reusable across all industries/products) that renders: image gallery, technical specification table, applications, certifications, FAQs, a downloadable PDF/datasheet link, and a "Get Quote" call-to-action section. Wire up ProductCard tiles across all industries to link to this detail page instead of (or in addition to) the current quote/datasheet buttons.
+
+Extend product data model — Update the product data source (src/data/products.ts) to support per-product images, a datasheet/PDF file reference, and full detail-page content (overview, key benefits, spec table rows, applications, certifications, FAQs, related products) needed to render the new detail page for every product across all industries.
+
+Fix Technical Resources temperature chart layout — Rework the Temperature Range Chart section so it flows vertically (stacked rows/objects) in the same pattern as the Rubber Properties matrix and Chemical Resistance Guide sections, instead of the current horizontal bar layout.
+
+Reconcile product content against reference PDF — Read the full attached PDF (all 8 industries) and cross-check every product's tile copy, spec chips, compliance chips, and detail-page content (overview, key benefits, technical specs, applications, certifications, FAQs) against src/data/products.ts and src/data/industries.ts. Correct any mismatches, fill in missing detail-page content, and add any products/fields present in the PDF but missing from the site.
+
+Remove Boron Flex entirely — Delete all "Boron Flex"/"Boron-Flex"/"Self-Extinguishing Boron Sheet" references from src/data/products.ts, src/data/industries.ts, and the Technical Resources page (rubber type list, temperature chart, specifications table), and confirm no product tiles, industry pages, or nav links still surface it after the change.
+

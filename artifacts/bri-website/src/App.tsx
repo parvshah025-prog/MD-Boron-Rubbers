@@ -12,6 +12,7 @@ import { Home } from "@/pages/Home";
 import { Contact } from "@/pages/Contact";
 import { IndustryPage } from "@/pages/IndustryPage";
 import { Products } from "@/pages/Products";
+import { ProductDetail } from "@/pages/ProductDetail";
 import { TechnicalResources } from "@/pages/TechnicalResources";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/contact" component={Contact} />
       <Route path="/products" component={Products} />
+      <Route path="/products/:slug" component={ProductDetail} />
       <Route path="/industries/:slug" component={IndustryPage} />
       <Route path="/technical-resources" component={TechnicalResources} />
       <Route component={NotFound} />

@@ -125,6 +125,8 @@ export function Products() {
   );
 }
 
+const DATASHEET_URL = `${import.meta.env.BASE_URL}datasheets/BRI-Product-Datasheet.pdf`;
+
 function ProductCard({ product }: { product: typeof allProducts[0] }) {
   return (
     <div
@@ -138,7 +140,9 @@ function ProductCard({ product }: { product: typeof allProducts[0] }) {
       </span>
 
       {/* Name */}
-      <h3 className="font-bold text-gray-900 text-base mb-4 leading-snug">{product.name}</h3>
+      <Link href={`/products/${product.slug}`} className="group/title">
+        <h3 className="font-bold text-gray-900 text-base mb-4 leading-snug group-hover/title:text-[#1A7FC1] transition-colors">{product.name}</h3>
+      </Link>
 
       {/* Specs grid */}
       <div className="grid grid-cols-2 gap-3 mb-4">
@@ -186,16 +190,18 @@ function ProductCard({ product }: { product: typeof allProducts[0] }) {
           </Button>
         </Link>
         {product.hasPdf ? (
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-9 px-3 border-gray-200 text-gray-500 hover:text-gray-800 rounded-lg"
-            title="Request Datasheet PDF"
-            data-testid={`btn-pdf-${product.id}`}
-          >
-            <FileText className="w-4 h-4 mr-1" />
-            <Download className="w-3 h-3" />
-          </Button>
+          <a href={DATASHEET_URL} download target="_blank" rel="noopener noreferrer">
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-9 px-3 border-gray-200 text-gray-500 hover:text-gray-800 rounded-lg"
+              title="Download Datasheet PDF"
+              data-testid={`btn-pdf-${product.id}`}
+            >
+              <FileText className="w-4 h-4 mr-1" />
+              <Download className="w-3 h-3" />
+            </Button>
+          </a>
         ) : (
           <Button
             variant="outline"

@@ -4,7 +4,7 @@ import { FileText, ChevronRight } from "lucide-react";
 import { technicalResources } from "@/data/technicalResources";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-const RUBBER_TYPES = ["NR", "SBR", "NBR", "EPDM", "Neoprene (CR)", "Silicone (VMQ)", "Viton (FKM)", "Butyl (IIR)", "Hypalon (CSM)", "HNBR", "Boron-Flex", "FFKM"];
+const RUBBER_TYPES = ["NR", "SBR", "NBR", "EPDM", "Neoprene (CR)", "Silicone (VMQ)", "Viton (FKM)", "Butyl (IIR)", "Hypalon (CSM)", "HNBR", "FFKM"];
 
 export function TechnicalResources() {
   const search = useSearch();
@@ -104,14 +104,14 @@ export function TechnicalResources() {
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {[
-                    { prop: "Temp Range", row: ["○", "○", "◉", "●", "◉", "●", "●", "◉", "◉", "●", "○", "●"] },
-                    { prop: "Oil Resistance", row: ["×", "×", "●", "×", "◉", "○", "●", "×", "○", "●", "○", "●"] },
-                    { prop: "Ozone / Weather", row: ["×", "×", "○", "●", "◉", "●", "●", "●", "●", "○", "●", "●"] },
-                    { prop: "Flame Resistance", row: ["×", "×", "×", "×", "◉", "○", "●", "×", "◉", "×", "●", "●"] },
-                    { prop: "Electrical Resistance", row: ["●", "●", "○", "●", "○", "●", "○", "●", "○", "○", "○", "●"] },
-                    { prop: "Abrasion Resistance", row: ["●", "●", "◉", "◉", "●", "×", "◉", "○", "◉", "●", "○", "○"] },
-                    { prop: "Compression Set", row: ["●", "◉", "◉", "●", "◉", "●", "●", "◉", "◉", "●", "◉", "●"] },
-                    { prop: "Chemical Resistance", row: ["○", "○", "◉", "◉", "◉", "○", "●", "◉", "◉", "◉", "●", "●"] },
+                    { prop: "Temp Range", row: ["○", "○", "◉", "●", "◉", "●", "●", "◉", "◉", "●", "●"] },
+                    { prop: "Oil Resistance", row: ["×", "×", "●", "×", "◉", "○", "●", "×", "○", "●", "●"] },
+                    { prop: "Ozone / Weather", row: ["×", "×", "○", "●", "◉", "●", "●", "●", "●", "○", "●"] },
+                    { prop: "Flame Resistance", row: ["×", "×", "×", "×", "◉", "○", "●", "×", "◉", "×", "●"] },
+                    { prop: "Electrical Resistance", row: ["●", "●", "○", "●", "○", "●", "○", "●", "○", "○", "●"] },
+                    { prop: "Abrasion Resistance", row: ["●", "●", "◉", "◉", "●", "×", "◉", "○", "◉", "●", "○"] },
+                    { prop: "Compression Set", row: ["●", "◉", "◉", "●", "◉", "●", "●", "◉", "◉", "●", "●"] },
+                    { prop: "Chemical Resistance", row: ["○", "○", "◉", "◉", "◉", "○", "●", "◉", "◉", "◉", "●"] },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
                       <td className="px-4 py-3 font-semibold text-gray-800 whitespace-nowrap">{row.prop}</td>
@@ -168,20 +168,19 @@ export function TechnicalResources() {
             </p>
 
             <div className="bg-gray-50 rounded-xl border border-gray-200 p-6 md:p-8 overflow-x-auto mb-6">
-              <div className="min-w-[600px]">
-                {/* Axis */}
-                <div className="flex ml-[160px] mb-3 relative h-5">
+              <div className="min-w-[820px]">
+                {/* Vertical column chart: rubber types as columns, bars growing upward */}
+                <div className="flex items-end gap-4 h-[340px] border-b border-gray-300 relative">
+                  {/* Horizontal gridlines */}
                   {[-80, -40, 0, 60, 120, 180, 240].map(v => {
-                    const pct = ((v + 80) / 320) * 100;
+                    const total = 320;
+                    const bottomPct = ((v + 80) / total) * 100;
                     return (
-                      <span key={v} className="absolute text-[10px] text-gray-400 font-medium" style={{ left: `${pct}%`, transform: 'translateX(-50%)' }}>
-                        {v}°
-                      </span>
+                      <div key={v} className="absolute left-0 right-0 border-t border-dashed border-gray-200 flex items-center" style={{ bottom: `${bottomPct}%` }}>
+                        <span className="text-[10px] text-gray-400 font-medium -translate-y-1/2 bg-gray-50 pr-1">{v}°C</span>
+                      </div>
                     );
                   })}
-                </div>
-                {/* Bars */}
-                <div className="flex flex-col gap-3">
                   {[
                     { name: "Natural Rubber (NR)", min: -55, max: 80 },
                     { name: "SBR", min: -50, max: 100 },
@@ -191,40 +190,38 @@ export function TechnicalResources() {
                     { name: "HNBR", min: -40, max: 150 },
                     { name: "Hypalon (CSM)", min: -40, max: 120 },
                     { name: "EPDM", min: -45, max: 150 },
-                    { name: "Boron-Flex", min: -20, max: 80 },
                     { name: "Viton (FKM)", min: -20, max: 200 },
                     { name: "FFKM", min: -20, max: 200 },
                     { name: "Silicone (VMQ)", min: -60, max: 230 },
                   ].map((item, i) => {
                     const total = 320; // -80 to +240
-                    const leftPct = ((item.min + 80) / total) * 100;
-                    const widthPct = ((item.max - item.min) / total) * 100;
-                    const blues = ["#0D2B4E", "#0F5F96", "#1A7FC1", "#1A7FC1", "#2A95D8", "#2A95D8", "#4AABDE", "#4AABDE", "#6CC0E8", "#6CC0E8", "#8ACFEE", "#A8DEF4"];
+                    const bottomPct = ((item.min + 80) / total) * 100;
+                    const heightPct = ((item.max - item.min) / total) * 100;
+                    const blues = ["#0D2B4E", "#0F5F96", "#1A7FC1", "#1A7FC1", "#2A95D8", "#2A95D8", "#4AABDE", "#4AABDE", "#6CC0E8", "#8ACFEE", "#A8DEF4"];
                     return (
-                      <div key={i} className="flex items-center gap-3 group">
-                        <span className="w-[150px] shrink-0 text-xs font-semibold text-gray-700 text-right">{item.name}</span>
-                        <div className="flex-1 relative h-6 bg-gray-200 rounded-full overflow-visible">
-                          <div
-                            className="absolute top-0 bottom-0 rounded-full cursor-default"
-                            style={{ left: `${leftPct}%`, width: `${widthPct}%`, background: blues[i] }}
-                            title={`${item.min}°C to ${item.max}°C`}
-                          />
+                      <div key={i} className="flex-1 h-full relative flex flex-col justify-end items-center group">
+                        <div
+                          className="w-8 md:w-10 rounded-t-md cursor-default relative"
+                          style={{ height: `${heightPct}%`, background: blues[i] }}
+                          title={`${item.min}°C to ${item.max}°C`}
+                        >
+                          <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-semibold text-gray-600 whitespace-nowrap">{item.max}°</span>
+                          <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] font-semibold text-gray-600 whitespace-nowrap">{item.min}°</span>
                         </div>
-                        <span className="w-[90px] shrink-0 text-[10px] text-gray-500 font-medium">{item.min}° to {item.max}°C</span>
                       </div>
                     );
                   })}
                 </div>
-                {/* Axis bottom */}
-                <div className="flex ml-[160px] mt-2 relative h-4">
-                  {[-80, -40, 0, 60, 120, 180, 240].map(v => {
-                    const pct = ((v + 80) / 320) * 100;
-                    return (
-                      <span key={v} className="absolute text-[10px] text-gray-400 font-medium" style={{ left: `${pct}%`, transform: 'translateX(-50%)' }}>
-                        {v}°
-                      </span>
-                    );
-                  })}
+                {/* Column labels */}
+                <div className="flex gap-4 mt-8">
+                  {[
+                    "Natural Rubber (NR)", "SBR", "Nitrile (NBR)", "Neoprene (CR)", "Butyl (IIR)", "HNBR",
+                    "Hypalon (CSM)", "EPDM", "Viton (FKM)", "FFKM", "Silicone (VMQ)",
+                  ].map((name, i) => (
+                    <div key={i} className="flex-1 text-center text-[10px] md:text-xs font-semibold text-gray-700 leading-tight">
+                      {name}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -254,18 +251,18 @@ export function TechnicalResources() {
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {[
-                    { chem: "Petroleum Oils", data: ["×", "×", "✓", "×", "○", "△", "✓", "×", "○", "✓", "△", "✓"] },
-                    { chem: "Aromatic Fuels", data: ["×", "×", "○", "×", "△", "△", "✓", "×", "△", "○", "△", "✓"] },
-                    { chem: "Water (Hot) & Steam", data: ["△", "○", "✓", "○", "○", "○", "✓", "✓", "○", "○", "○", "✓"] },
-                    { chem: "Dilute Acids", data: ["○", "○", "✓", "○", "✓", "○", "✓", "✓", "✓", "✓", "△", "✓"] },
-                    { chem: "Concentrated Acids", data: ["×", "×", "○", "△", "○", "×", "✓", "○", "△", "○", "×", "✓"] },
-                    { chem: "Alkalis", data: ["○", "○", "✓", "✓", "△", "△", "○", "✓", "✓", "✓", "△", "✓"] },
-                    { chem: "Ozone / Weathering", data: ["×", "△", "✓", "○", "✓", "✓", "✓", "✓", "●", "✓", "✓", "✓"] },
-                    { chem: "Hydraulic Fluids", data: ["×", "×", "✓", "×", "○", "○", "✓", "×", "○", "✓", "△", "✓"] },
-                    { chem: "Refrigerants", data: ["✓", "✓", "○", "✓", "✓", "✓", "×", "✓", "✓", "×", "×", "✓"] },
-                    { chem: "Food Grade Oils", data: ["×", "△", "✓", "×", "△", "✓", "✓", "×", "△", "✓", "△", "✓"] },
-                    { chem: "Ketones / Acetone", data: ["○", "○", "×", "✓", "×", "△", "×", "✓", "×", "×", "△", "✓"] },
-                    { chem: "Chlorinated Solvents", data: ["×", "×", "×", "×", "△", "△", "✓", "×", "△", "△", "△", "✓"] },
+                    { chem: "Petroleum Oils", data: ["×", "×", "✓", "×", "○", "△", "✓", "×", "○", "✓", "✓"] },
+                    { chem: "Aromatic Fuels", data: ["×", "×", "○", "×", "△", "△", "✓", "×", "△", "○", "✓"] },
+                    { chem: "Water (Hot) & Steam", data: ["△", "○", "✓", "○", "○", "○", "✓", "✓", "○", "○", "✓"] },
+                    { chem: "Dilute Acids", data: ["○", "○", "✓", "○", "✓", "○", "✓", "✓", "✓", "✓", "✓"] },
+                    { chem: "Concentrated Acids", data: ["×", "×", "○", "△", "○", "×", "✓", "○", "△", "○", "✓"] },
+                    { chem: "Alkalis", data: ["○", "○", "✓", "✓", "△", "△", "○", "✓", "✓", "✓", "✓"] },
+                    { chem: "Ozone / Weathering", data: ["×", "△", "✓", "○", "✓", "✓", "✓", "✓", "●", "✓", "✓"] },
+                    { chem: "Hydraulic Fluids", data: ["×", "×", "✓", "×", "○", "○", "✓", "×", "○", "✓", "✓"] },
+                    { chem: "Refrigerants", data: ["✓", "✓", "○", "✓", "✓", "✓", "×", "✓", "✓", "×", "✓"] },
+                    { chem: "Food Grade Oils", data: ["×", "△", "✓", "×", "△", "✓", "✓", "×", "△", "✓", "✓"] },
+                    { chem: "Ketones / Acetone", data: ["○", "○", "×", "✓", "×", "△", "×", "✓", "×", "×", "✓"] },
+                    { chem: "Chlorinated Solvents", data: ["×", "×", "×", "×", "△", "△", "✓", "×", "△", "△", "✓"] },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
                       <td className="px-4 py-3 font-semibold text-gray-800 whitespace-nowrap">{row.chem}</td>
@@ -318,7 +315,7 @@ export function TechnicalResources() {
                     ["DIN 53516", "Abrasion resistance testing (equivalent to ISO 4649)", "NR/SBR, Skirt-Board, Chute-Lining grades"],
                     ["FDA 21 CFR 177.2600", "Food contact rubber materials — US compliance", "Silicone, EPDM, NR/EPDM food grade"],
                     ["WRAS BS 6920", "Suitability for contact with potable water", "EPDM potable water grade"],
-                    ["BS 6853", "Fire performance for railway rolling stock materials", "Fire-retardant Neoprene, Boron-Flex"],
+                    ["BS 6853", "Fire performance for railway rolling stock materials", "RailGuard Fire-Retardant Neoprene Series"],
                     ["USP Class VI", "Biological safety for pharmaceutical-contact materials", "Silicone medical grade"],
                     ["EC 1935/2004", "EU food contact materials regulation", "Food-grade NR/EPDM"],
                     ["ASTM D4637", "EPDM sheet used in single-ply roof membrane", "EPDM Waterproof Membrane"],
