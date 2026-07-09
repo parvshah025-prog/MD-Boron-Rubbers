@@ -257,7 +257,7 @@ export function TechnicalResourceDetail() {
             </div>
           )}
 
-          {!resource.isFull && (
+          {false && (
             <div className="flex flex-col items-center justify-center py-20 text-center bg-gray-50 rounded-2xl border border-dashed border-gray-200">
               <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm mb-4">
                 <FileText className="w-8 h-8 text-gray-400" />

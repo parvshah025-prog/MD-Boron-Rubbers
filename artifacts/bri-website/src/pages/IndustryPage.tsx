@@ -85,7 +85,13 @@ export function IndustryPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {industry.products.map((prod, idx) => (
                   <div key={idx} className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 className="text-lg font-bold text-gray-900 mb-4">{prod.name}</h3>
+                    {prod.slug ? (
+                      <Link href={`/products/${prod.slug}`}>
+                        <h3 className="text-lg font-bold text-gray-900 mb-4 hover:text-[#1A7FC1] transition-colors cursor-pointer">{prod.name}</h3>
+                      </Link>
+                    ) : (
+                      <h3 className="text-lg font-bold text-gray-900 mb-4">{prod.name}</h3>
+                    )}
                     <div className="flex flex-col gap-3 mb-5 text-sm">
                       <div className="flex justify-between border-b border-gray-100 pb-2">
                         <span className="text-gray-400">Temp Range</span>

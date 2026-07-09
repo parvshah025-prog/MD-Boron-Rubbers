@@ -23,7 +23,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { industries, findMyRubberIndustries } from "@/data/industries";
-import { products } from "@/data/products";
+import { allProducts as products } from "@/data/products";
 
 const container = {
   hidden: { opacity: 0 },
@@ -437,7 +437,7 @@ export function Home() {
                   </div>
                   <div className="col-span-2">
                     <span className="block text-xs text-gray-400 uppercase tracking-wider mb-1">Industries</span>
-                    <span className="font-semibold text-sm text-gray-800">{prod.industriesServed}</span>
+                    <span className="font-semibold text-sm text-gray-800">{prod.industryName}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
