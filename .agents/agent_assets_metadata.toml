@@ -6,3 +6,9 @@ id = "YPG8_63ekSEn4bkBdo7qu"
 uri = "file://artifacts/bri-website/public/hero-rubber.png"
 type = "image"
 title = "Industrial rubber sheets stacked"
+
+[[generated]]
+id = "Zo8SJN8UdcYYhxf8vhZwH"
+uri = "file://attached_assets/generated_images/rubber_hero_product.png"
+type = "image"
+title = "Cinematic rubber sheet roll hero"
