@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FlaskConical, ShieldCheck, HeadphonesIcon, CheckCircle2, MapPin, Mail, Phone, Quote } from "lucide-react";
+import { ScrollFactoryReveal } from "@/components/about/ScrollFactoryReveal";
 
 const milestones = [
   { year: "1994", title: "Company Founded", description: "Incorporated Boron Rubbers India in Bhavnagar, Gujarat, producing general-purpose rubber sheets and rolls." },
@@ -91,22 +92,8 @@ const facilities = [
 export function About() {
   return (
     <div className="flex flex-col w-full">
-      {/* Hero */}
-      <section className="relative w-full py-24 px-4 md:px-8" style={{ background: '#07090f' }}>
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-6"
-            style={{ background: 'rgba(26,127,193,0.12)', color: '#2A95D8', border: '1px solid rgba(26,127,193,0.25)' }}>
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#2A95D8' }} />
-            NABL ACCREDITED · BARC COLLABORATION · ISO 9001:2015
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            30+ Years of Precision Rubber Manufacturing
-          </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            Since 1994, Boron Rubbers India has engineered specialized elastomers for the country's most demanding industries — from railways and aerospace to nuclear shielding.
-          </p>
-        </div>
-      </section>
+      {/* Hero: scroll-driven factory reveal */}
+      <ScrollFactoryReveal />
 
       {/* Company Story */}
       <section className="w-full py-20 px-4 md:px-8 bg-white">
