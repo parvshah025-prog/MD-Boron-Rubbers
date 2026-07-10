@@ -1,0 +1,1 @@
+- [Renamed data export crashes](renamed-export-crash.md) — when renaming a named export in a shared `data/*.ts` file, grep all importers first; a stale import name causes a full site runtime crash, not a type error alone.

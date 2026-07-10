@@ -1,6 +1,50 @@
+import { useRef, useState, type MouseEvent } from "react";
 import { Link } from "wouter";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { FlaskConical, ShieldCheck, HeadphonesIcon, CheckCircle2, MapPin, Mail, Phone } from "lucide-react";
+import { FlaskConical, ShieldCheck, HeadphonesIcon, CheckCircle2, MapPin, Mail, Phone, Quote } from "lucide-react";
+
+const milestones = [
+  { year: "1994", title: "Company Founded", description: "Incorporated Boron Rubbers India in Bhavnagar, Gujarat, producing general-purpose rubber sheets and rolls." },
+  { year: "1998–2000", title: "First Exports", description: "Began exports to the Middle East and Southeast Asia." },
+  { year: "2003", title: "In-House R&D Lab", description: "Set up an independent R&D and testing laboratory — a rarity for an SME at the time." },
+  { year: "2005", title: "First Boron-Loaded Shielding Sheet", description: "Launched India's first indigenously-developed boron-loaded rubber sheet for thermal-neutron shielding in research reactors." },
+  { year: "2010", title: "Radiation Shielding Division", description: "Established a dedicated division; range expanded to gamma-ray and X-ray protection curtains, panels and flexible tiles." },
+  { year: "2014", title: "Approved Nuclear & Defense Vendor", description: "Approved as a vendor to domestic nuclear-power utilities and several DRDO-funded laboratories." },
+  { year: "2018", title: "Next Generation Leadership", description: "Transitioned day-to-day operations to Mr. Parth Doshi, ensuring continuity of the family legacy." },
+  { year: "2020", title: "Automation & ISO 9001:2015", description: "Commissioned an automated mixing & calendaring line; lab upgraded with advanced rheometry and ISO 9001:2015 processes." },
+  { year: "2021", title: "A Lasting Legacy", description: "Mr. D.A. Doshi passed away on 26 May 2021, leaving behind a 30-year legacy of innovation and integrity." },
+];
+
+function TiltCard({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg)");
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTransform(`perspective(1000px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) scale3d(1.02,1.02,1.02)`);
+  };
+
+  const handleMouseLeave = () => {
+    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)");
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={className}
+      style={{ ...style, transform, transition: "transform 0.15s ease-out", transformStyle: "preserve-3d" }}
+    >
+      {children}
+    </div>
+  );
+}
 
 const values = [
   {
@@ -86,19 +130,98 @@ export function About() {
         </div>
       </section>
 
+      {/* Founder Tribute */}
+      <section className="w-full py-20 px-4 md:px-8" style={{ background: 'linear-gradient(180deg, #07090f 0%, #0d1420 100%)' }}>
+        <div className="max-w-4xl mx-auto">
+          <TiltCard className="rounded-3xl p-10 md:p-14 relative overflow-hidden"
+            style={{ background: 'linear-gradient(145deg, #111826, #0a0e16)', border: '1px solid rgba(26,127,193,0.25)', boxShadow: '0 30px 60px rgba(0,0,0,0.5)' }}>
+            <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full blur-3xl" style={{ background: 'rgba(26,127,193,0.25)' }} />
+            <Quote className="w-10 h-10 mb-6" style={{ color: '#2A95D8' }} />
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">A Visionary Who Turned Rubber into a Shield for Us</h2>
+            <p className="text-sm uppercase tracking-widest mb-6" style={{ color: '#2A95D8' }}>In Loving Memory of Mr. D.A. Doshi — Founding Father</p>
+            <div className="flex flex-col gap-4 text-sm md:text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
+              <p>
+                With quiet confidence and an engineer's curiosity, the late Mr. Deepak Arunbhai (D.A.) Doshi transformed a modest rubber-sheeting unit he founded in 1994 into India's first dedicated manufacturer of boron-loaded rubber and composite shielding solutions for neutron and gamma radiation.
+              </p>
+              <p>
+                His journey was driven by a simple conviction: "If science can unlock the atom, Indian industry can learn to protect people from it." Those who worked with him remember his trademark striped shirt, a permanent smile, and the pocket notebook where he sketched ideas for everything from safer X-ray curtains to flexible neutron barricades.
+              </p>
+              <p>
+                Today, Boron Rubbers India is steered by the next generation, but every innovation that rolls out of its Bhavnagar and Ahmedabad plants still bears the stamp of his mantra: "Quality is a promise to the future."
+              </p>
+            </div>
+            <blockquote className="mt-8 pl-5 border-l-2 italic text-base md:text-lg font-medium text-white" style={{ borderColor: '#1A7FC1' }}>
+              "Innovation ends the moment we stop asking, can it shield better?"
+              <span className="block mt-2 text-sm not-italic" style={{ color: 'rgba(255,255,255,0.5)' }}>— D.A. Doshi</span>
+            </blockquote>
+          </TiltCard>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="w-full py-20 px-4 md:px-8 bg-white overflow-hidden">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4 text-center">Our Journey</h2>
+          <p className="text-gray-500 text-center max-w-2xl mx-auto mb-16">
+            Three decades of milestones — from a single rubber-sheeting unit to India's first dedicated manufacturer of radiation-shielding rubber composites.
+          </p>
+          <div className="relative">
+            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2"
+              style={{ background: 'linear-gradient(180deg, rgba(26,127,193,0), rgba(26,127,193,0.4), rgba(26,127,193,0))' }} />
+            <div className="flex flex-col gap-10 md:gap-6">
+              {milestones.map((m, i) => (
+                <motion.div
+                  key={m.year}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.5, delay: (i % 4) * 0.05 }}
+                  className={`relative md:grid md:grid-cols-2 md:gap-10 items-center ${i % 2 === 0 ? '' : ''}`}
+                >
+                  <div className="hidden md:block absolute left-1/2 top-6 -translate-x-1/2 w-3 h-3 rounded-full z-10"
+                    style={{ background: '#1A7FC1', boxShadow: '0 0 0 4px rgba(26,127,193,0.2)' }} />
+                  {i % 2 === 0 ? (
+                    <>
+                      <TiltCard className="rounded-2xl p-6 md:ml-0 md:mr-auto md:text-right bg-gray-50 border border-gray-200 shadow-sm md:col-start-1">
+                        <span className="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3" style={{ background: '#E8F4FD', color: '#1A7FC1' }}>{m.year}</span>
+                        <h3 className="text-lg font-bold text-gray-900 mb-1">{m.title}</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">{m.description}</p>
+                      </TiltCard>
+                      <div className="hidden md:block" />
+                    </>
+                  ) : (
+                    <>
+                      <div className="hidden md:block" />
+                      <TiltCard className="rounded-2xl p-6 bg-gray-50 border border-gray-200 shadow-sm md:col-start-2">
+                        <span className="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3" style={{ background: '#E8F4FD', color: '#1A7FC1' }}>{m.year}</span>
+                        <h3 className="text-lg font-bold text-gray-900 mb-1">{m.title}</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">{m.description}</p>
+                      </TiltCard>
+                    </>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          <p className="text-center text-gray-400 text-sm italic mt-16 max-w-xl mx-auto">
+            "May his legacy inspire many more such questions, and the answers that follow."
+          </p>
+        </div>
+      </section>
+
       {/* Values */}
       <section className="w-full py-20 px-4 md:px-8 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">What Drives Us</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {values.map((v) => (
-              <div key={v.title} className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+              <TiltCard key={v.title} className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: '#E8F4FD' }}>
                   <v.icon className="w-6 h-6" style={{ color: '#1A7FC1' }} />
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{v.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{v.description}</p>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -110,7 +233,7 @@ export function About() {
           <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Our Facilities</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {facilities.map((f) => (
-              <div key={f.name} className="p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col gap-4">
+              <TiltCard key={f.name} className="p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col gap-4">
                 <h3 className="text-xl font-bold text-gray-900">{f.name}</h3>
                 <div className="flex items-start gap-2 text-sm text-gray-500">
                   <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#1A7FC1' }} />
@@ -124,7 +247,7 @@ export function About() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </div>
