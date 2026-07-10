@@ -19,7 +19,7 @@ export function Footer() {
               30+ years of advanced rubber manufacturing. Your technical partner for precision-engineered elastomers since 1994.
             </p>
             <div className="flex gap-4 mt-2">
-              <a href="#" className="transition-colors" style={{ color: 'rgba(255,255,255,0.35)' }} data-testid="social-linkedin"><Linkedin className="w-5 h-5" /></a>
+              <a href="https://www.linkedin.com/company/boron-rubbers-india" target="_blank" rel="noopener noreferrer" className="transition-colors" style={{ color: 'rgba(255,255,255,0.35)' }} data-testid="social-linkedin"><Linkedin className="w-5 h-5" /></a>
               <a href="#" className="transition-colors" style={{ color: 'rgba(255,255,255,0.35)' }} data-testid="social-facebook"><Facebook className="w-5 h-5" /></a>
             </div>
           </div>
@@ -28,6 +28,7 @@ export function Footer() {
             <h4 className="font-semibold text-sm uppercase tracking-widest mb-2" style={{ color: '#1A7FC1' }}>Quick Links</h4>
             {[
               { label: 'Home', href: '/' },
+              { label: 'About Us', href: '/about' },
               { label: 'Products', href: '/products' },
               { label: 'Technical Resources', href: '/technical-resources' },
               { label: 'Contact / RFQ', href: '/contact' },

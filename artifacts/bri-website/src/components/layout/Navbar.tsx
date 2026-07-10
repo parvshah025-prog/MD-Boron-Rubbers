@@ -116,6 +116,10 @@ export function Navbar() {
             </div>
           </div>
 
+          <Link href="/about" className="text-sm font-medium transition-colors" style={{ color: 'rgba(255,255,255,0.7)' }}>
+            About
+          </Link>
+
           <Link href="/contact" className="text-sm font-medium transition-colors" style={{ color: 'rgba(255,255,255,0.7)' }}>
             Contact
           </Link>
@@ -146,6 +150,7 @@ export function Navbar() {
               <Link href="/" className="font-bold text-lg text-white">Home</Link>
               <Link href="/products" className="font-bold text-lg text-white">Products</Link>
               <Link href="/technical-resources" className="font-bold text-lg text-white">Technical Resources</Link>
+              <Link href="/about" className="font-bold text-lg text-white">About Us</Link>
               <div className="flex flex-col gap-2">
                 <span className="font-semibold text-sm text-white/40 uppercase tracking-wider">Industries</span>
                 {industries.map(ind => (

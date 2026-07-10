@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingSidebar } from "@/components/layout/FloatingSidebar";
 
 import { Home } from "@/pages/Home";
+import { About } from "@/pages/About";
 import { Contact } from "@/pages/Contact";
 import { IndustryPage } from "@/pages/IndustryPage";
 import { Products } from "@/pages/Products";
@@ -21,6 +22,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/products" component={Products} />
       <Route path="/products/:slug" component={ProductDetail} />
