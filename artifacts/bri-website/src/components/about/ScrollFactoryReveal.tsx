@@ -1,26 +1,28 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-const callouts = [
-  { at: 0.32, side: "left" as const, title: "Precision Extrusion", desc: "Raw compound is calendared into continuous rubber sheeting under controlled heat and pressure." },
-  { at: 0.55, side: "right" as const, title: "Cured & Reinforced", desc: "Each sheet is cured and, where needed, reinforced for the exact grade our customers specify." },
-  { at: 0.78, side: "left" as const, title: "Tested to ISO 9001:2015", desc: "Every roll is inspected in our NABL-accredited lab before it ever leaves the factory floor." },
+const keywords = [
+  { at: 0.22, label: "Calendared Sheets" },
+  { at: 0.42, label: "Precision Thickness" },
+  { at: 0.62, label: "Heat Cured & Reinforced" },
+  { at: 0.82, label: "ISO 9001:2015 Tested" },
 ];
 
-function Callout({ at, side, title, desc, progress }: { at: number; side: "left" | "right"; title: string; desc: string; progress: ReturnType<typeof useScroll>["scrollYProgress"] }) {
-  const opacity = useTransform(progress, [at - 0.1, at, at + 0.16, at + 0.22], [0, 1, 1, 0]);
-  const x = useTransform(progress, [at - 0.1, at], [side === "left" ? -40 : 40, 0]);
+function Keyword({ at, label, progress }: { at: number; label: string; progress: ReturnType<typeof useScroll>["scrollYProgress"] }) {
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  const opacity = useTransform(progress, [clamp(at - 0.06), clamp(at), clamp(at + 0.14), clamp(at + 0.2)], [0, 1, 1, 0]);
+  const y = useTransform(progress, [clamp(at - 0.06), clamp(at)], [16, 0]);
 
   return (
     <motion.div
-      style={{ opacity, x }}
-      className={`absolute top-1/2 -translate-y-1/2 max-w-xs ${side === "left" ? "left-4 md:left-16 text-left" : "right-4 md:right-16 text-right"}`}
+      style={{ opacity, y, top: `${14 + (at / 0.9) * 62}%` }}
+      className="absolute left-1/2 -translate-x-1/2 w-full flex justify-center px-4"
     >
-      <div className={`flex items-center gap-2 mb-2 ${side === "right" ? "justify-end" : ""}`}>
+      <div className="flex items-center gap-2 px-4 py-1.5 rounded-full backdrop-blur-sm"
+        style={{ background: "rgba(42,149,216,0.14)", border: "1px solid rgba(42,149,216,0.4)" }}>
         <span className="w-1.5 h-1.5 rounded-full" style={{ background: "#2A95D8" }} />
-        <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#2A95D8" }}>{title}</span>
+        <span className="text-xs md:text-sm font-semibold tracking-wide text-white whitespace-nowrap">{label}</span>
       </div>
-      <p className="text-sm md:text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.7)" }}>{desc}</p>
     </motion.div>
   );
 }
@@ -29,26 +31,25 @@ export function ScrollFactoryReveal() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
 
-  const strandScaleY = useTransform(scrollYProgress, [0, 0.22], [0, 1]);
-  const strandOpacity = useTransform(scrollYProgress, [0, 0.05, 0.42, 0.5], [0, 1, 1, 0]);
-
-  const rollScale = useTransform(scrollYProgress, [0.18, 0.5], [0.35, 1]);
-  const rollY = useTransform(scrollYProgress, [0.18, 0.5], [-140, 0]);
-  const rollRotate = useTransform(scrollYProgress, [0.18, 0.5], [-6, 0]);
-  const rollOpacity = useTransform(scrollYProgress, [0.16, 0.26], [0, 1]);
-
   const glowOpacity = useTransform(scrollYProgress, [0, 0.15], [0, 0.5]);
+  const gridY = useTransform(scrollYProgress, [0, 1], [0, -200]);
 
   const headingOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const headingY = useTransform(scrollYProgress, [0, 0.12], [0, -40]);
 
-  const outroOpacity = useTransform(scrollYProgress, [0.85, 0.95], [0, 1]);
-  const outroY = useTransform(scrollYProgress, [0.85, 0.95], [30, 0]);
+  const rollerScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.9]);
 
-  const gridY = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  const sheetScaleY = useTransform(scrollYProgress, [0.06, 0.88], [0, 1]);
+  const sheetScaleX = useTransform(scrollYProgress, [0.06, 0.3], [0.92, 1]);
+  const sheetOpacity = useTransform(scrollYProgress, [0.03, 0.1], [0, 1]);
+
+  const sheenY = useTransform(scrollYProgress, [0.1, 0.9], ["-20%", "120%"]);
+
+  const outroOpacity = useTransform(scrollYProgress, [0.88, 0.97], [0, 1]);
+  const outroY = useTransform(scrollYProgress, [0.88, 0.97], [24, 0]);
 
   return (
-    <section ref={containerRef} className="relative w-full" style={{ height: "320vh" }}>
+    <section ref={containerRef} className="relative w-full" style={{ height: "340vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden" style={{ background: "#07090f" }}>
         <motion.div
           className="absolute inset-0 opacity-[0.15]"
@@ -65,7 +66,7 @@ export function ScrollFactoryReveal() {
         />
 
         <motion.div
-          className="absolute top-[88px] md:top-24 left-1/2 -translate-x-1/2 text-center px-4"
+          className="absolute top-[88px] md:top-24 left-1/2 -translate-x-1/2 text-center px-4 z-10"
           style={{ opacity: headingOpacity, y: headingY }}
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-4"
@@ -79,37 +80,51 @@ export function ScrollFactoryReveal() {
           <p className="mt-4 text-sm md:text-base" style={{ color: "rgba(255,255,255,0.45)" }}>Scroll to see how it's made</p>
         </motion.div>
 
-        <div className="absolute inset-x-0 top-[290px] md:top-[320px] h-6 flex justify-center">
-          <div className="w-40 md:w-56 h-6 rounded-full" style={{ background: "linear-gradient(180deg,#2c3542,#0d1420)", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }} />
-        </div>
-
+        {/* Calender machine: rollers + feed roll */}
         <motion.div
-          className="absolute left-1/2 -translate-x-1/2 top-[314px] md:top-[344px] w-8 md:w-10 rounded-full origin-top"
-          style={{
-            scaleY: strandScaleY,
-            opacity: strandOpacity,
-            height: "28vh",
-            background: "linear-gradient(180deg,#1c1f24,#0a0a0a)",
-            boxShadow: "0 0 30px rgba(0,0,0,0.6)",
-          }}
-        />
-
-        <motion.div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ scale: rollScale, y: rollY, rotate: rollRotate, opacity: rollOpacity }}
+          className="absolute left-1/2 -translate-x-1/2 top-[280px] md:top-[310px] flex flex-col items-center"
+          style={{ scale: rollerScale }}
         >
-          <div className="rounded-2xl overflow-hidden shadow-2xl" style={{ boxShadow: "0 40px 90px rgba(0,0,0,0.65)" }}>
-            <img
-              src="/images/rubber-sheet-roll.png"
-              alt="Rubber sheet roll fresh off the production line"
-              className="w-[260px] md:w-[420px] h-auto object-cover"
-            />
+          {/* machine housing */}
+          <div className="w-52 md:w-72 h-10 rounded-t-xl" style={{ background: "linear-gradient(180deg,#2a3340,#171c24)", border: "1px solid rgba(255,255,255,0.06)" }} />
+          {/* two rollers */}
+          <div className="flex gap-1.5 -mt-2">
+            <div className="w-24 md:w-32 h-9 rounded-full" style={{ background: "linear-gradient(180deg,#4a5568,#1a202c)", boxShadow: "inset 0 -4px 8px rgba(0,0,0,0.5), 0 6px 14px rgba(0,0,0,0.5)" }} />
+            <div className="w-24 md:w-32 h-9 rounded-full" style={{ background: "linear-gradient(180deg,#4a5568,#1a202c)", boxShadow: "inset 0 -4px 8px rgba(0,0,0,0.5), 0 6px 14px rgba(0,0,0,0.5)" }} />
           </div>
         </motion.div>
 
-        {callouts.map((c) => (
-          <Callout key={c.title} {...c} progress={scrollYProgress} />
-        ))}
+        {/* Unrolling black rubber sheet */}
+        <motion.div
+          className="absolute left-1/2 -translate-x-1/2 top-[330px] md:top-[360px] w-[220px] md:w-[420px] rounded-b-sm overflow-hidden origin-top"
+          style={{
+            scaleY: sheetScaleY,
+            scaleX: sheetScaleX,
+            opacity: sheetOpacity,
+            height: "56vh",
+            background: "linear-gradient(180deg,#15171a,#050506)",
+            boxShadow: "0 30px 70px rgba(0,0,0,0.6)",
+          }}
+        >
+          <div
+            className="absolute inset-0 opacity-40"
+            style={{
+              backgroundImage: "repeating-linear-gradient(180deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 10px)",
+            }}
+          />
+          <motion.div
+            className="absolute left-0 right-0 h-24"
+            style={{
+              top: sheenY,
+              background: "linear-gradient(180deg, transparent, rgba(255,255,255,0.08), transparent)",
+            }}
+          />
+          <div className="absolute inset-x-0 top-0 h-4" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.12), transparent)" }} />
+
+          {keywords.map((k) => (
+            <Keyword key={k.label} {...k} progress={scrollYProgress} />
+          ))}
+        </motion.div>
 
         <motion.div
           className="absolute bottom-16 left-1/2 -translate-x-1/2 text-center px-4"
