@@ -78,11 +78,13 @@ const facilities = [
     name: "Head Office — Bhavnagar (Unit-I)",
     address: "Plot No. 52, Opp. Post Office, GIDC Chitra, Bhavnagar 364004, Gujarat, India",
     points: ["Original manufacturing base since 1994", "In-house NABL-accredited testing lab", "Core rubber sheet & compound production"],
+    image: "/images/facility-bhavnagar.png",
   },
   {
     name: "Sanand Unit-II",
     address: "E-36, Road 31/A, BOL GIDC Estate, Sanand – II, Ahmedabad – 382170, Gujarat, India",
     points: ["Expanded capacity for large-scale orders", "Specialized grades for automotive & engineering", "Modern quality control infrastructure"],
+    image: "/images/facility-sanand.png",
   },
 ];
 
@@ -123,10 +125,13 @@ export function About() {
               </p>
             </div>
           </div>
-          <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm aspect-[4/3] flex items-center justify-center"
-            style={{ background: 'linear-gradient(135deg, #0d1420, #1A7FC1)' }}>
-            <span className="text-white/70 text-sm font-medium">Bhavnagar GIDC Manufacturing Facility</span>
-          </div>
+          <TiltCard className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm aspect-[4/3] relative">
+            <img src="/images/facility-bhavnagar.png" alt="Bhavnagar GIDC Manufacturing Facility" className="w-full h-full object-cover" />
+            <div className="absolute bottom-0 left-0 right-0 px-4 py-3 text-white text-sm font-medium"
+              style={{ background: 'linear-gradient(0deg, rgba(0,0,0,0.75), transparent)' }}>
+              Bhavnagar GIDC Manufacturing Facility
+            </div>
+          </TiltCard>
         </div>
       </section>
 
@@ -233,20 +238,25 @@ export function About() {
           <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Our Facilities</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {facilities.map((f) => (
-              <TiltCard key={f.name} className="p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col gap-4">
-                <h3 className="text-xl font-bold text-gray-900">{f.name}</h3>
-                <div className="flex items-start gap-2 text-sm text-gray-500">
-                  <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#1A7FC1' }} />
-                  <span>{f.address}</span>
+              <TiltCard key={f.name} className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img src={f.image} alt={f.name} className="w-full h-full object-cover" />
                 </div>
-                <ul className="flex flex-col gap-2 mt-2">
-                  {f.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#1A7FC1' }} />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-8 flex flex-col gap-4">
+                  <h3 className="text-xl font-bold text-gray-900">{f.name}</h3>
+                  <div className="flex items-start gap-2 text-sm text-gray-500">
+                    <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#1A7FC1' }} />
+                    <span>{f.address}</span>
+                  </div>
+                  <ul className="flex flex-col gap-2 mt-2">
+                    {f.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2 text-sm text-gray-600">
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#1A7FC1' }} />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </TiltCard>
             ))}
           </div>
