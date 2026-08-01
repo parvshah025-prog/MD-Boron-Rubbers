@@ -14,6 +14,7 @@ export interface Industry {
   products: IndustryProduct[];
   applications: string[];
   description?: string;
+  heroImage?: string;
 }
 
 export const industries: Industry[] = [
@@ -21,6 +22,7 @@ export const industries: Industry[] = [
     id: "automotive",
     name: "Automotive OEMs",
     slug: "automotive",
+    heroImage: "/images/industry-automotive.jpg",
     description: "High-performance elastomers for engine, fuel, and drivetrain systems.",
     products: [
       { name: "NBR Oil & Fuel Service Sheet — AutoSeal Pro™", slug: "nbr-oil-fuel-service-sheet-automotive", tempRange: "−35°C to +120°C", compliance: ["ASTM D2000"], applications: ["Engine Gaskets", "Fuel System Seals"] },
@@ -33,6 +35,7 @@ export const industries: Industry[] = [
     id: "railways",
     name: "Metro & Railways",
     slug: "railways",
+    heroImage: "/images/industry-railways.jpg",
     description: "Fire-safe, anti-static, and weather-resistant grades for rolling stock.",
     products: [
       { name: "Fire-Retardant Railway Rubber Sheet — RailGuard™ (EN 45545-2)", slug: "fire-retardant-railway-rubber-sheet-en45545", tempRange: "−60°C to +200°C", compliance: ["EN 45545-2", "UL 94 V-0"], applications: ["Interior Lining", "Cable-Run Protection"] },
@@ -45,6 +48,7 @@ export const industries: Industry[] = [
     id: "aerospace",
     name: "Aerospace & Defence",
     slug: "aerospace",
+    heroImage: "/images/industry-aerospace.jpg",
     description: "Precision-grade elastomers for extreme-condition aerospace applications.",
     products: [
       { name: "FKM/Viton® Aerospace Grade Sheet — AeroFlex MilSpec™", slug: "fkm-viton-aeroflex-milspec-aerospace", tempRange: "−20°C to +230°C", compliance: ["AMS3216G", "ASTM D2000"], applications: ["Fuel Pump Seals", "Hydraulic System Gaskets"] },
@@ -57,6 +61,7 @@ export const industries: Industry[] = [
     id: "mining",
     name: "Mining & Cement",
     slug: "mining",
+    heroImage: "/images/industry-mining.jpg",
     description: "Ultra-abrasion-resistant grades built for the harshest material handling.",
     products: [
       { name: "Anti-Abrasive Rubber Sheet — MineGuard Pro™", slug: "anti-abrasive-rubber-sheet-mining-cement", tempRange: "Mining/cement process temperatures", compliance: ["ASTM D412", "ASTM D624"], applications: ["Chute Linings", "Transfer Point Protection"] },
@@ -71,6 +76,7 @@ export const industries: Industry[] = [
     id: "oil-gas",
     name: "Oil & Gas",
     slug: "oil-gas",
+    heroImage: "/images/industry-oil-gas.jpg",
     description: "API-grade, hydrocarbon-resistant elastomers for upstream and downstream.",
     products: [
       { name: "NBR 100% Buna-N Sheet", slug: "nbr-buna-n", tempRange: "−35°C to +120°C", compliance: ["Oil Resistant", "ASTM D2000"], applications: ["Pump Seals", "Valve Packing"] },
@@ -84,6 +90,7 @@ export const industries: Industry[] = [
     id: "engineering",
     name: "Engineering & EPCs",
     slug: "engineering",
+    heroImage: "/images/industry-engineering.jpg",
     description: "General-purpose and specialist grades for infrastructure and plant projects.",
     products: [
       { name: "EPDM/Multi-Polymer Thermal Expansion Joint Sheet — ThermoFlex Pro™", slug: "thermal-expansion-joint-rubber-sheet-epc", tempRange: "−50°C to +200°C", compliance: ["ASTM D2000", "ASTM F37"], applications: ["Boiler & Steam-Line Joints", "Process-Line Joints"] },
@@ -96,6 +103,7 @@ export const industries: Industry[] = [
     id: "pharma",
     name: "Pharma & Food",
     slug: "pharma",
+    heroImage: "/images/industry-pharma.jpg",
     description: "FDA-compliant, WRAS-approved, and food-safe rubber for sterile applications.",
     products: [
       { name: "FDA-Compliant Silicone Sheet", slug: "fda-silicone", tempRange: "−60°C to +230°C", compliance: ["FDA 21 CFR", "USP Class VI"], applications: ["Autoclave Seals", "Sterile Processing Equipment"] },
@@ -108,6 +116,7 @@ export const industries: Industry[] = [
     id: "chemical",
     name: "Chemical Industry",
     slug: "chemical",
+    heroImage: "/images/industry-chemical.jpg",
     description: "Chemical-resistant elastomers rated for aggressive acids, alkalis, and solvents.",
     products: [
       { name: "Viton® FKM Sheet — Chemical Grade", slug: "viton-chemical", tempRange: "−20°C to +200°C", compliance: ["Chemical Resistant", "ASTM D2000"], applications: ["Chemical Storage Tank Lining", "Acid-Resistant Gaskets"] },
@@ -120,6 +129,7 @@ export const industries: Industry[] = [
     id: "industrial",
     name: "Industrial (General)",
     slug: "industrial",
+    heroImage: "/images/industry-industrial.jpg",
     description: "Bestselling general-purpose grades for across-the-board industrial sealing and lining.",
     products: [
       { name: "Natural Rubber (NR) Sheet — General Purpose", slug: "nr-general", tempRange: "−55°C to +80°C", compliance: ["High Tensile", "Abrasion Resistant"], applications: ["Machine Mounts", "Gaskets", "Matting"] },
@@ -132,6 +142,7 @@ export const industries: Industry[] = [
     id: "construction",
     name: "Construction & Infrastructure",
     slug: "construction",
+    heroImage: "/images/industry-construction.jpg",
     description: "Durable waterproofing, sealing, structural and high-voltage insulation rubber for civil and power infrastructure.",
     products: [
       { name: "Natural Rubber Structural Bearing Pad — BridgeGuard Pro™", slug: "bridgeguard-pro-nr-bearing-pad-construction", tempRange: "−55°C to +80°C", compliance: ["IRC:83", "BS 5400", "AASHTO"], applications: ["Bridge Bearings", "Structural Isolation Pads"] },

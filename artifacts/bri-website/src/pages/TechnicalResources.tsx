@@ -239,11 +239,11 @@ export function TechnicalResources() {
               Chemical compatibility prevents seal degradation, swelling, or failure. This matrix covers common industrial fluids and chemicals across 12 rubber grades.
             </p>
 
-            <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm mb-6">
-              <table className="w-full text-xs text-left min-w-[700px]">
+            <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm mb-6" style={{ WebkitOverflowScrolling: 'touch' }}>
+              <table className="w-full text-xs text-left" style={{ minWidth: '1100px' }}>
                 <thead style={{ background: '#1A7FC1' }}>
                   <tr>
-                    <th className="px-4 py-4 text-white font-bold min-w-[160px]">Chemical / Fluid</th>
+                    <th className="px-4 py-4 text-white font-bold sticky left-0 z-10" style={{ background: '#1A7FC1', minWidth: '160px' }}>Chemical / Fluid</th>
                     {RUBBER_TYPES.map(r => (
                       <th key={r} className="px-2 py-4 text-white font-bold text-center whitespace-nowrap">{r}</th>
                     ))}

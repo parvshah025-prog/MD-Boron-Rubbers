@@ -65,15 +65,6 @@ const values = [
   },
 ];
 
-const certifications = [
-  "ISO 9001:2015",
-  "NABL Accredited Lab",
-  "IS 15652",
-  "FDA 21 CFR",
-  "ASTM D2000",
-  "BARC Collaboration",
-];
-
 const facilities = [
   {
     name: "Head Office — Bhavnagar (Unit-I)",
@@ -245,20 +236,6 @@ export function About() {
                   </ul>
                 </div>
               </TiltCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Certifications & Standards</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {certifications.map((c) => (
-              <div key={c} className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm text-center font-semibold text-gray-800 text-sm">
-                {c}
-              </div>
             ))}
           </div>
         </div>

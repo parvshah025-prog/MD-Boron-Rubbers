@@ -41,8 +41,29 @@ export function IndustryPage() {
   return (
     <div className="flex flex-col w-full bg-gray-50 min-h-screen">
       {/* Hero */}
-      <section className="w-full py-16 md:py-24" style={{ background: '#07090f' }}>
-        <div className="max-w-7xl mx-auto px-4 md:px-8 text-white">
+      <section
+        className="w-full relative overflow-hidden"
+        style={{ minHeight: '420px' }}
+      >
+        {/* Background image */}
+        {industry.heroImage && (
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${industry.heroImage})` }}
+          />
+        )}
+        {/* Layered dark overlay — left side darker for text legibility, right side shows image */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: industry.heroImage
+              ? 'linear-gradient(105deg, rgba(7,9,15,0.92) 40%, rgba(7,9,15,0.55) 70%, rgba(7,9,15,0.25) 100%)'
+              : '#07090f',
+          }}
+        />
+
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-28 text-white">
           <div className="flex items-center gap-2 text-xs mb-6" style={{ color: 'rgba(255,255,255,0.4)' }}>
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
@@ -51,17 +72,17 @@ export function IndustryPage() {
             <span className="text-white/70">{industry.name}</span>
           </div>
 
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-4" style={{ color: '#1A7FC1' }}>Industry Solutions</p>
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-4" style={{ color: '#4AABDE' }}>Industry Solutions</p>
             <h1 className="text-4xl md:text-5xl lg:text-[56px] font-bold font-sans mb-6 leading-tight">
-              Rubber Solutions for<br />{industry.name}
+              Rubber Solutions<br />for {industry.name}
             </h1>
-            <p className="text-lg mb-8" style={{ color: 'rgba(255,255,255,0.65)' }}>
+            <p className="text-lg mb-8" style={{ color: 'rgba(255,255,255,0.7)' }}>
               {industry.description || `Precision-engineered elastomer grades meeting strict regulatory and performance requirements for ${industry.name.toLowerCase()} applications.`}
             </p>
             <Link href="/contact">
               <Button
-                className="text-white rounded-full font-semibold px-8 h-12"
+                className="text-white rounded-full font-semibold px-8 h-12 shadow-lg"
                 style={{ background: '#1A7FC1' }}
                 data-testid="industry-hero-quote"
               >
